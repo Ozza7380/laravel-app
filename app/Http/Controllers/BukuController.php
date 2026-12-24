@@ -9,8 +9,9 @@ class BukuController extends Controller
     public function index()
     {
         $bukus = [
-            ['judul' => 'Belajar laravel', 'penulis' => 'Ali', 'status' => 'done'],
-            ['judul' => 'Mastering eloquent', 'penulis' => 'Budi', 'status' => 'Process']
+           // ['judul' => 'Belajar laravel', 'penulis' => 'Ali', 'status' => 'Done'],
+           // ['judul' => 'Mastering eloquent', 'penulis' => 'Budi', 'status' => 'Process'],
+           // ['judul' => 'wow', 'penulis' => 'reza', 'status' => 'Process']
         ];
         return view('buku.index', compact('bukus'));
     }
