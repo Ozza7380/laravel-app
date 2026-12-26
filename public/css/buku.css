@@ -1,10 +1,23 @@
+/* Judul halaman daftar buku */
+.judul-buku {
+    text-align: center;
+}
+
+/* Tabel daftar buku (rata tengah) */
 table.daftar-buku {
     width: 100%;
     border-collapse: collapse;
+    text-align: center;
+    margin: 0 auto;
+}
+
+table.daftar-buku th,
+table.daftar-buku td {
+    padding: 10px;
+    border: 1px solid #e5e7eb;
+    text-align: center;
 }
 
 table.daftar-buku th {
     background: #f3f4f6;
-    text-align: center;
-    padding: 8px;
 }

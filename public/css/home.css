@@ -1,0 +1,72 @@
+/* Style sederhana untuk landing page peminjaman buku */
+
+.hero {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 40px 28px;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.hero-tag {
+    display: inline-block;
+    margin: 0 0 10px;
+    padding: 4px 12px;
+    background: #ecfeff;
+    color: #0f766e;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.hero-title {
+    margin: 0 0 12px;
+    font-size: 32px;
+    color: #134e4a;
+}
+
+.hero-text {
+    margin: 0 auto 20px;
+    max-width: 600px;
+    color: #4b5563;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: #0f766e;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background: #115e59;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.feature-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.feature-card h3 {
+    margin: 0 0 8px;
+    color: #134e4a;
+    font-size: 18px;
+}
+
+.feature-card p {
+    margin: 0;
+    color: #4b5563;
+    font-size: 14px;
+}

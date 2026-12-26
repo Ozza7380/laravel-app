@@ -28,6 +28,12 @@
             <x-item-buku :buku="$buku" />
         @endforeach
     </tbody>
+</table>
 
 {{-- Menutup section "konten" --}}
+@endsection
+
+{{-- Override copyright footer khusus halaman daftar buku --}}
+@section('footer')
+    <small>&copy; 2026 Perpustakaan Buku. Hak cipta dilindungi.</small>
 @endsection

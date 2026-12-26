@@ -13,10 +13,17 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>@yield('title', 'Laravel app')</title>
         <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ filemtime(public_path('css/style.css')) }}">
+        {{-- Slot untuk CSS tambahan per halaman --}}
+        @stack('styles')
     </head>
     <body>
         <header>
-            <h1>Perpustakaan</h1>
+            <h1 class="brand">Perpustakaan</h1>
+            {{-- Navigasi utama --}}
+            <nav>
+                <a href="{{ url('/') }}">Beranda</a>
+                <a href="{{ url('/buku') }}">Daftar Buku</a>
+            </nav>
         </header>
 
         <main>
@@ -24,7 +31,10 @@
         </main>
 
         <footer>
-            <small>&copy; 2026 Perpustakaan. All rights reserved.</small>
+            {{-- Footer bisa dioverride oleh halaman anak via @section('footer') --}}
+            @section('footer')
+                <small>&copy; 2026 Perpustakaan. All rights reserved.</small>
+            @show
         </footer>
     </body>
 </html>
