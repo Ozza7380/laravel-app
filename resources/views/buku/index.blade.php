@@ -24,10 +24,13 @@
 
     {{-- Melakukan perulangan untuk setiap item buku pada variabel $bukus --}}
     @foreach ($bukus as $buku)
-    {{-- Menampilkan detail buku (judul, penulis, status) sebagai item daftar --}}
-    <li>{{ $buku['judul'] }} -oleh: {{ $buku['penulis'] }} -status: {{ $buku['status'] }}</li>
+
+        {{-- Memanggil komponen item-buku dan mengoper data buku sebagai properti --}}
+        <x-item-buku :buku="$buku" />
+    
     {{-- Menutup perulangan @foreach --}}
     @endforeach
+
 {{-- Menutup elemen daftar --}}
 </ul>
 {{-- Menutup section "konten" --}}
