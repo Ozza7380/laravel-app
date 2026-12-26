@@ -6,9 +6,13 @@
 
 {{-- Mulai section "konten"; isinya akan dirender di @yield('konten') pada layout --}}
 @section('konten')
+
+<x-alert type="success" message="Komponen berhasil dimuat" />
+
 {{-- Membuka daftar tak berurutan untuk menampilkan data buku --}}
 <ul>
     {{-- Mengecek apakah koleksi/array $bukus kosong --}}
+
     @if (count($bukus) == 0)
         {{-- Pesan yang ditampilkan ketika belum ada data buku --}}
         <p>Buku belum ditambahkan.</p>
