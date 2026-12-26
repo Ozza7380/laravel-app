@@ -1,37 +1,33 @@
 {{-- Menggunakan layout utama layouts/app.blade.php sebagai kerangka halaman --}}
 @extends('layouts.app')
 
+@push('styles')
+    {{-- Menambahkan file CSS khusus untuk halaman buku --}}
+    <link rel="stylesheet" href="{{ asset('css/buku.css') }}?v={{ filemtime(public_path('css/buku.css')) }}">
+@endpush
+
 {{-- Mengisi section "title" yang akan ditampilkan pada @yield('title') di layout --}}
 @section('title', 'Daftar Buku')
 
 {{-- Mulai section "konten"; isinya akan dirender di @yield('konten') pada layout --}}
 @section('konten')
 
-<x-alert type="success" message="Komponen berhasil dimuat" />
+<h1 class="judul-buku">Daftar Buku</h1>
 
-{{-- Membuka daftar tak berurutan untuk menampilkan data buku --}}
-<ul>
-    {{-- Mengecek apakah koleksi/array $bukus kosong --}}
+<table class="daftar-buku">
+    <thead>
+        <tr>
+            <th>Judul</th>
+            <th>Penulis</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{-- Menggunakan komponen ItemBuku untuk menampilkan setiap buku --}}
+        @foreach ($bukus as $buku)
+            <x-item-buku :buku="$buku" />
+        @endforeach
+    </tbody>
 
-    @if (count($bukus) == 0)
-        {{-- Pesan yang ditampilkan ketika belum ada data buku --}}
-        <p>Buku belum ditambahkan.</p>
-    @else
-        {{-- Menampilkan jumlah buku; {{ }} melakukan escaping agar aman dari XSS --}}
-        <p>Jumlah Buku: {{ count($bukus) }}</p>
-    {{-- Menutup blok kondisi @if --}}
-    @endif
-
-    {{-- Melakukan perulangan untuk setiap item buku pada variabel $bukus --}}
-    @foreach ($bukus as $buku)
-
-        {{-- Memanggil komponen item-buku dan mengoper data buku sebagai properti --}}
-        <x-item-buku :buku="$buku" />
-    
-    {{-- Menutup perulangan @foreach --}}
-    @endforeach
-
-{{-- Menutup elemen daftar --}}
-</ul>
 {{-- Menutup section "konten" --}}
 @endsection

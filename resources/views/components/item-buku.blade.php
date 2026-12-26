@@ -1,2 +1,6 @@
 {{-- Menampilkan satu item buku (data diterima dari properti $buku pada ItemBuku) --}}
-<li>{{ $buku['judul'] }} - oleh: {{ $buku['penulis'] }} - status: {{ $buku['status'] }}</li>
+<tr>
+    <td>{{ $buku['judul'] }}</td>
+    <td>{{ $buku['penulis'] }}</td>
+    <td>{{ $buku['status'] }}</td>
+</tr>
