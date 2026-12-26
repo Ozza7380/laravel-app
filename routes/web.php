@@ -5,8 +5,7 @@ use Illuminate\Support\Facades\Route;
 use Symfony\Component\Routing\Loader\Configurator\Routes;
 
 Route::get('/', function () {
-   // return view('welcome');
-   return 'hello';
+   return view('home');
 });
 
 Route::get('/__health', fn() => response()->json(['ok' => true]));
