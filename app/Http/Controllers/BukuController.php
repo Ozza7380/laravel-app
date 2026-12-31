@@ -31,6 +31,31 @@ class BukuController extends Controller
         return redirect()->route('buku.index')->with('status', 'Buku berhasil ditambahkan');
     }
 
+    public function edit($id)
+    {
+        $buku = Buku::findOrFail($id);
+        return view('buku.edit', compact('buku'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $buku = Buku::findOrFail($id);
+
+        $validated = $request->validate([
+            'judul' => 'required|string|max:255',
+            'penulis' => 'required|string|max:255',
+            'selesai' => 'nullable|boolean',
+        ]);
+
+        $buku->update([
+            'judul' => $validated['judul'],
+            'penulis' => $validated['penulis'],
+            'selesai' => $request->boolean('selesai'),
+        ]);
+
+        return redirect()->route('buku.index')->with('status', 'Buku berhasil diperbarui');
+    }
+
     public function show($id)
     {
         $bukus = [

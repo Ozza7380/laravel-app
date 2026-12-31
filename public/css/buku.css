@@ -133,6 +133,63 @@ table.daftar-buku th {
     background: #115e59;
 }
 
+/* Tombol edit di tiap baris tabel */
+.btn-edit {
+    display: inline-block;
+    padding: 5px 12px;
+    border: 1px solid #0f766e;
+    border-radius: 5px;
+    color: #0f766e;
+    background: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-edit:hover,
+.btn-edit:focus {
+    background: #0f766e;
+    color: #ffffff;
+    outline: none;
+}
+
+/* Elemen pendukung halaman edit */
+.kembali-buku {
+    max-width: 600px;
+    margin: 0 auto 20px;
+    font-size: 14px;
+}
+
+.kembali-buku a {
+    color: #0f766e;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.kembali-buku a:hover {
+    text-decoration: underline;
+}
+
+.form-aksi {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-batal {
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    color: #374151;
+    background: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-batal:hover {
+    background: #f3f4f6;
+}
+
 @media (max-width: 600px) {
     .form-tambah-buku,
     .alert-sukses,

@@ -92,6 +92,7 @@
             <th>Judul</th>
             <th>Penulis</th>
             <th>Status</th>
+            <th>Aksi</th>
         </tr>
     </thead>
     <tbody>
@@ -100,7 +101,7 @@
             <x-item-buku :buku="$buku" />
         @empty
             <tr>
-                <td colspan="3">Belum ada buku.</td>
+                <td colspan="4">Belum ada buku.</td>
             </tr>
         @endforelse
     </tbody>
