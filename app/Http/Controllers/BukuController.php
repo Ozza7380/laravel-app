@@ -16,8 +16,19 @@ class BukuController extends Controller
 
     public function store(Request $request)
     {
-        Buku::create($request->only(['judul', 'penulis']));
-        return redirect('/buku');
+        $validated = $request->validate([
+            'judul' => 'required|string|max:255',
+            'penulis' => 'required|string|max:255',
+            'selesai' => 'nullable|boolean',
+        ]);
+
+        Buku::create([
+            'judul' => $validated['judul'],
+            'penulis' => $validated['penulis'],
+            'selesai' => $request->boolean('selesai'),
+        ]);
+
+        return redirect()->route('buku.index')->with('status', 'Buku berhasil ditambahkan');
     }
 
     public function show($id)

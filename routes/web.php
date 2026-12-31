@@ -12,6 +12,6 @@ Route::get('/__health', fn() => response()->json(['ok' => true]));
 
 Route::get('/hello', fn() => view('hello', ['nama'=>'Ali']));
 
-Route::get('/buku', [BukuController::class, 'index']);
-Route::post('/buku', [BukuController::class, 'store']);
+Route::get('/buku', [BukuController::class, 'index'])->name('buku.index');
+Route::post('/buku', [BukuController::class, 'store'])->name('buku.store');
 Route::get('/buku/{id}', [BukuController::class, 'show']);
