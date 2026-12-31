@@ -56,6 +56,14 @@ class BukuController extends Controller
         return redirect()->route('buku.index')->with('status', 'Buku berhasil diperbarui');
     }
 
+    public function destroy($id)
+    {
+        $buku = Buku::findOrFail($id);
+        $buku->delete();
+
+        return redirect()->route('buku.index')->with('status', 'Buku berhasil dihapus');
+    }
+
     public function show($id)
     {
         $bukus = [

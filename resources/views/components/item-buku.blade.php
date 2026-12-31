@@ -3,7 +3,13 @@
     <td>{{ $buku->judul }}</td>
     <td>{{ $buku->penulis }}</td>
     <td>{{ $buku->selesai ? 'Done' : 'Process' }}</td>
-    <td>
+    <td class="aksi-buku">
         <a class="btn-edit" href="{{ route('buku.edit', $buku->id) }}">Edit</a>
+        <button
+            type="button"
+            class="btn-hapus"
+            data-hapus-url="{{ route('buku.destroy', $buku->id) }}"
+            data-judul="{{ $buku->judul }}"
+        >Delete</button>
     </td>
 </tr>

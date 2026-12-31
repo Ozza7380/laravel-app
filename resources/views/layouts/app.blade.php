@@ -36,5 +36,8 @@
                 <small>&copy; 2026 Perpustakaan. All rights reserved.</small>
             @show
         </footer>
+
+        {{-- Slot untuk JavaScript tambahan per halaman --}}
+        @stack('scripts')
     </body>
 </html>

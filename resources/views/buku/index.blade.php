@@ -107,8 +107,67 @@
     </tbody>
 </table>
 
+{{-- Modal konfirmasi hapus (dipicu tombol Delete di tiap baris) --}}
+<div id="modal-hapus" class="modal-hapus" hidden>
+    <div class="modal-konten" role="dialog" aria-modal="true" aria-labelledby="modal-hapus-judul">
+        <h2 id="modal-hapus-judul">Hapus Buku</h2>
+        <p>
+            Yakin ingin menghapus buku <strong id="modal-hapus-nama"></strong>?
+            Tindakan ini tidak bisa dibatalkan.
+        </p>
+
+        <form id="form-hapus" method="POST" action="">
+            @csrf
+            @method('DELETE')
+            <div class="modal-aksi">
+                <button type="button" class="btn-batal" id="batal-hapus">Batal</button>
+                <button type="submit" class="btn-hapus-konfirmasi">Ya, Hapus</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 {{-- Menutup section "konten" --}}
 @endsection
+
+@push('scripts')
+<script>
+    (function () {
+        const modal = document.getElementById('modal-hapus');
+        const form = document.getElementById('form-hapus');
+        const nama = document.getElementById('modal-hapus-nama');
+        const batal = document.getElementById('batal-hapus');
+
+        function tutupModal() {
+            modal.hidden = true;
+            form.action = '';
+            nama.textContent = '';
+        }
+
+        document.querySelectorAll('.btn-hapus').forEach(function (button) {
+            button.addEventListener('click', function () {
+                form.action = button.dataset.hapusUrl;
+                nama.textContent = button.dataset.judul || '';
+                modal.hidden = false;
+            });
+        });
+
+        batal.addEventListener('click', tutupModal);
+
+        modal.addEventListener('click', function (event) {
+            if (event.target === modal) {
+                tutupModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !modal.hidden) {
+                tutupModal();
+            }
+        });
+    })();
+</script>
+@endpush
 
 {{-- Override copyright footer khusus halaman daftar buku --}}
 @section('footer')
