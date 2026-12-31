@@ -4,16 +4,20 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
+use App\Models\Buku;
+
 class BukuController extends Controller
 {
     public function index()
     {
-        $bukus = [
-           ['judul' => 'Belajar laravel', 'penulis' => 'Ali', 'status' => 'Done'],
-           ['judul' => 'Mastering eloquent', 'penulis' => 'Budi', 'status' => 'Process'],
-           ['judul' => 'wow', 'penulis' => 'reza', 'status' => 'Process']
-        ];
+        $bukus = Buku::all();
         return view('buku.index', compact('bukus'));
+    }
+
+    public function store(Request $request)
+    {
+        Buku::create($request->only(['judul', 'penulis']));
+        return redirect('/buku');
     }
 
     public function show($id)

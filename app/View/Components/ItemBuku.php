@@ -2,6 +2,7 @@
 
 namespace App\View\Components;
 
+use App\Models\Buku;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
@@ -15,16 +16,16 @@ use Illuminate\View\Component;
 class ItemBuku extends Component
 {
     /**
-     * Data buku yang akan ditampilkan.
+     * Model Buku yang akan ditampilkan.
      * Properti public otomatis tersedia di view komponen.
      */
-    public array $buku;
+    public Buku $buku;
 
     /**
      * Buat instance komponen baru.
-     * Menerima data buku dari atribut :buku pada pemanggilan komponen.
+     * Menerima model Buku dari atribut :buku pada pemanggilan komponen.
      */
-    public function __construct(array $buku)
+    public function __construct(Buku $buku)
     {
         $this->buku = $buku;
     }
