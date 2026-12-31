@@ -23,6 +23,7 @@
             <nav>
                 <a href="{{ url('/') }}">Beranda</a>
                 <a href="{{ url('/buku') }}">Daftar Buku</a>
+                <a href="{{ route('buku.create') }}">Tambah Buku</a>
             </nav>
         </header>
 

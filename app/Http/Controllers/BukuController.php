@@ -14,6 +14,11 @@ class BukuController extends Controller
         return view('buku.index', compact('bukus'));
     }
 
+    public function create()
+    {
+        return view('buku.create');
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
