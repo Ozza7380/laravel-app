@@ -44,6 +44,7 @@
 </table>
 
 {{-- Modal konfirmasi hapus (dipicu tombol Delete di tiap baris) --}}
+@if (auth()->check() && auth()->user()->role === 'admin')
 <div id="modal-hapus" class="modal-hapus" hidden>
     <div class="modal-konten" role="dialog" aria-modal="true" aria-labelledby="modal-hapus-judul">
         <h2 id="modal-hapus-judul">Hapus Buku</h2>
@@ -62,6 +63,7 @@
         </form>
     </div>
 </div>
+@endif
 
 {{-- Menutup section "konten" --}}
 @endsection
@@ -73,6 +75,10 @@
         const form = document.getElementById('form-hapus');
         const nama = document.getElementById('modal-hapus-nama');
         const batal = document.getElementById('batal-hapus');
+
+        if (!modal || !form || !nama || !batal) {
+            return;
+        }
 
         function tutupModal() {
             modal.hidden = true;

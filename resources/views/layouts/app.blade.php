@@ -23,10 +23,10 @@
             <nav class="nav-main">
                 <div class="nav-links">
                     <a href="{{ url('/') }}">Beranda</a>
-                    @auth
-                        <a href="{{ url('/buku') }}">Daftar Buku</a>
+                    <a href="{{ url('/buku') }}">Daftar Buku</a>
+                    @if (auth()->check() && auth()->user()->role === 'admin')
                         <a href="{{ route('buku.create') }}">Tambah Buku</a>
-                    @endauth
+                    @endif
                 </div>
 
                 <div class="nav-auth">

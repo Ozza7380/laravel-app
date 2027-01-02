@@ -71,7 +71,9 @@
     </div>
 
     <div class="form-aksi">
-        <a class="btn-edit" href="{{ route('buku.edit', $buku->id) }}">Edit</a>
+        @if (auth()->check() && auth()->user()->role === 'admin')
+            <a class="btn-edit" href="{{ route('buku.edit', $buku->id) }}">Edit</a>
+        @endif
         <a class="btn-batal" href="{{ route('buku.index') }}">Kembali</a>
     </div>
 </div>
