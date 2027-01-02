@@ -82,15 +82,34 @@
     </div>
 
     <div class="form-grup">
-        <label for="rating">Rating (1-5, opsional)</label>
-        <select id="rating" name="rating">
-            <option value="">-- Pilih rating --</option>
-            @for ($i = 1; $i <= 5; $i++)
-                <option value="{{ $i }}" {{ (string) old('rating', $buku->rating) === (string) $i ? 'selected' : '' }}>
-                    {{ $i }} / 5
-                </option>
-            @endfor
-        </select>
+        <p id="label-rating" style="margin:0 0 6px; font-weight:600; font-size:14px;">Rating (opsional)</p>
+        <div class="star-rating" role="radiogroup" aria-labelledby="label-rating">
+            <div class="star-stars">
+                @for ($i = 5; $i >= 1; $i--)
+                    <input
+                        class="star-input sr-only"
+                        type="radio"
+                        id="rating-{{ $i }}"
+                        name="rating"
+                        value="{{ $i }}"
+                        {{ (string) old('rating', $buku->rating) === (string) $i ? 'checked' : '' }}
+                    >
+                    <label class="star" for="rating-{{ $i }}" title="{{ $i }} bintang">
+                        <span aria-hidden="true">&#9733;</span>
+                        <span class="sr-only">{{ $i }} bintang</span>
+                    </label>
+                @endfor
+            </div>
+            <input
+                class="sr-only"
+                type="radio"
+                id="rating-0"
+                name="rating"
+                value=""
+                {{ (string) old('rating', $buku->rating) === '' ? 'checked' : '' }}
+            >
+            <label class="star-clear" for="rating-0">Hapus rating</label>
+        </div>
         @error('rating')
             <small class="error-field">{{ $message }}</small>
         @enderror

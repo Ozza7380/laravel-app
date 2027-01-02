@@ -47,7 +47,17 @@
 
     <div class="form-grup">
         <label>Rating</label>
-        <p>{{ $buku->rating ? $buku->rating . ' / 5' : '-' }}</p>
+        <p>
+            @if ($buku->rating)
+                <span class="rating-stars" role="img" aria-label="Rating {{ $buku->rating }} dari 5">
+                    @for ($i = 1; $i <= 5; $i++)
+                        <span class="{{ $i <= $buku->rating ? 'star-filled' : 'star-empty' }}" aria-hidden="true">&#9733;</span>
+                    @endfor
+                </span>
+            @else
+                -
+            @endif
+        </p>
     </div>
 
     <div class="form-grup">
