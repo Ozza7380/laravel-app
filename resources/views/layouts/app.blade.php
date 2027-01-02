@@ -20,10 +20,27 @@
         <header>
             <h1 class="brand">Perpustakaan</h1>
             {{-- Navigasi utama --}}
-            <nav>
-                <a href="{{ url('/') }}">Beranda</a>
-                <a href="{{ url('/buku') }}">Daftar Buku</a>
-                <a href="{{ route('buku.create') }}">Tambah Buku</a>
+            <nav class="nav-main">
+                <div class="nav-links">
+                    <a href="{{ url('/') }}">Beranda</a>
+                    @auth
+                        <a href="{{ url('/buku') }}">Daftar Buku</a>
+                        <a href="{{ route('buku.create') }}">Tambah Buku</a>
+                    @endauth
+                </div>
+
+                <div class="nav-auth">
+                    @auth
+                        <span class="nav-user">Halo, {{ auth()->user()->name ?? auth()->user()->username }}</span>
+                        <a href="{{ route('password.edit') }}">Ganti Password</a>
+                        <form class="logout-form" method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="btn-logout">Logout</button>
+                        </form>
+                    @else
+                        <a href="{{ route('login') }}">Login</a>
+                    @endauth
+                </div>
             </nav>
         </header>
 
