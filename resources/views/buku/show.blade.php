@@ -20,12 +20,39 @@
 
     <div class="form-grup">
         <label>Judul</label>
-        <p>{{ $buku->judul }}</p>
+        <p>
+            @if ($buku->url)
+                <a href="{{ $buku->url }}" target="_blank" rel="noopener noreferrer">{{ $buku->judul }}</a>
+            @else
+                {{ $buku->judul }}
+            @endif
+        </p>
     </div>
 
     <div class="form-grup">
         <label>Penulis</label>
         <p>{{ $buku->penulis }}</p>
+    </div>
+
+    <div class="form-grup">
+        <label>URL</label>
+        <p>
+            @if ($buku->url)
+                <a href="{{ $buku->url }}" target="_blank" rel="noopener noreferrer">{{ $buku->url }}</a>
+            @else
+                -
+            @endif
+        </p>
+    </div>
+
+    <div class="form-grup">
+        <label>Rating</label>
+        <p>{{ $buku->rating ? $buku->rating . ' / 5' : '-' }}</p>
+    </div>
+
+    <div class="form-grup">
+        <label>Ringkasan</label>
+        <p class="summary-text">{{ $buku->summary ?: '-' }}</p>
     </div>
 
     <div class="form-grup">

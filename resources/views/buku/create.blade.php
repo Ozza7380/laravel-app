@@ -64,6 +64,51 @@
         @enderror
     </div>
 
+    <div class="form-grup">
+        <label for="url">URL Buku</label>
+        <input
+            type="url"
+            id="url"
+            name="url"
+            value="{{ old('url') }}"
+            required
+            maxlength="2048"
+            placeholder="https://contoh.com/buku"
+        >
+        @error('url')
+            <small class="error-field">{{ $message }}</small>
+        @enderror
+    </div>
+
+    <div class="form-grup">
+        <label for="rating">Rating (1-5, opsional)</label>
+        <select id="rating" name="rating">
+            <option value="">-- Pilih rating --</option>
+            @for ($i = 1; $i <= 5; $i++)
+                <option value="{{ $i }}" {{ (string) old('rating') === (string) $i ? 'selected' : '' }}>
+                    {{ $i }} / 5
+                </option>
+            @endfor
+        </select>
+        @error('rating')
+            <small class="error-field">{{ $message }}</small>
+        @enderror
+    </div>
+
+    <div class="form-grup">
+        <label for="summary">Ringkasan (opsional)</label>
+        <textarea
+            id="summary"
+            name="summary"
+            rows="4"
+            maxlength="2000"
+            placeholder="Ringkasan singkat isi buku"
+        >{{ old('summary') }}</textarea>
+        @error('summary')
+            <small class="error-field">{{ $message }}</small>
+        @enderror
+    </div>
+
     <div class="form-cek">
         {{-- Hidden input memastikan nilai 0 terkirim saat checkbox tidak dicentang --}}
         <input type="hidden" name="selesai" value="0">

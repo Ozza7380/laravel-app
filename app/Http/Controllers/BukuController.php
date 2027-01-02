@@ -24,12 +24,18 @@ class BukuController extends Controller
         $validated = $request->validate([
             'judul' => 'required|string|max:255',
             'penulis' => 'required|string|max:255',
+            'url' => 'required|url:http,https|max:2048',
+            'rating' => 'nullable|integer|min:1|max:5',
+            'summary' => 'nullable|string|max:2000',
             'selesai' => 'nullable|boolean',
         ]);
 
         Buku::create([
             'judul' => $validated['judul'],
             'penulis' => $validated['penulis'],
+            'url' => $validated['url'],
+            'rating' => $validated['rating'] ?? null,
+            'summary' => $validated['summary'] ?? null,
             'selesai' => $request->boolean('selesai'),
         ]);
 
@@ -49,12 +55,18 @@ class BukuController extends Controller
         $validated = $request->validate([
             'judul' => 'required|string|max:255',
             'penulis' => 'required|string|max:255',
+            'url' => 'required|url:http,https|max:2048',
+            'rating' => 'nullable|integer|min:1|max:5',
+            'summary' => 'nullable|string|max:2000',
             'selesai' => 'nullable|boolean',
         ]);
 
         $buku->update([
             'judul' => $validated['judul'],
             'penulis' => $validated['penulis'],
+            'url' => $validated['url'],
+            'rating' => $validated['rating'] ?? null,
+            'summary' => $validated['summary'] ?? null,
             'selesai' => $request->boolean('selesai'),
         ]);
 

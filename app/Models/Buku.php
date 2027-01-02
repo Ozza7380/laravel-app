@@ -6,9 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Buku extends Model
 {
-    protected $fillable = ['judul', 'penulis', 'selesai'];
+    protected $fillable = ['judul', 'penulis', 'url', 'rating', 'summary', 'selesai'];
 
     protected $casts = [
         'selesai' => 'boolean',
+        'rating' => 'integer',
     ];
 }

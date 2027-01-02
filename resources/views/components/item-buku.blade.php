@@ -1,7 +1,14 @@
 {{-- Menampilkan satu item buku (model Buku diterima dari properti $buku pada ItemBuku) --}}
 <tr>
-    <td>{{ $buku->judul }}</td>
+    <td class="judul-link">
+        @if ($buku->url)
+            <a href="{{ $buku->url }}" target="_blank" rel="noopener noreferrer">{{ $buku->judul }}</a>
+        @else
+            {{ $buku->judul }}
+        @endif
+    </td>
     <td>{{ $buku->penulis }}</td>
+    <td>{{ $buku->rating ? $buku->rating . '/5' : '-' }}</td>
     <td>{{ $buku->selesai ? 'Done' : 'Process' }}</td>
     <td class="aksi-buku">
         <a class="btn-detail" href="{{ route('buku.show', $buku->id) }}">Detail</a>
