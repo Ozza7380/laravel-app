@@ -71,11 +71,7 @@ class BukuController extends Controller
 
     public function show($id)
     {
-        $bukus = [
-           ['judul' => 'Belajar laravel', 'penulis' => 'Ali', 'status' => 'Done'],
-           ['judul' => 'Mastering eloquent', 'penulis' => 'Budi', 'status' => 'Process'],
-           ['judul' => 'wow', 'penulis' => 'reza', 'status' => 'Process']
-        ];
-        return $bukus[$id-1]['judul'] . ' -oleh: ' . $bukus[$id-1]['penulis'] . ' -status: ' . $bukus[$id-1]['status'];
+        $buku = Buku::findOrFail($id);
+        return view('buku.show', compact('buku'));
     }
 }

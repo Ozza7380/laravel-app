@@ -4,6 +4,7 @@
     <td>{{ $buku->penulis }}</td>
     <td>{{ $buku->selesai ? 'Done' : 'Process' }}</td>
     <td class="aksi-buku">
+        <a class="btn-detail" href="{{ route('buku.show', $buku->id) }}">Detail</a>
         <a class="btn-edit" href="{{ route('buku.edit', $buku->id) }}">Edit</a>
         <button
             type="button"

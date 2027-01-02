@@ -153,6 +153,26 @@ table.daftar-buku th {
     outline: none;
 }
 
+/* Tombol detail di tiap baris tabel */
+.btn-detail {
+    display: inline-block;
+    padding: 5px 12px;
+    border: 1px solid #2563eb;
+    border-radius: 5px;
+    color: #2563eb;
+    background: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-detail:hover,
+.btn-detail:focus {
+    background: #2563eb;
+    color: #ffffff;
+    outline: none;
+}
+
 /* Elemen pendukung halaman edit */
 .kembali-buku {
     max-width: 600px;
@@ -196,6 +216,7 @@ table.daftar-buku th {
     align-items: center;
     justify-content: center;
     gap: 8px;
+    flex-wrap: wrap;
 }
 
 .btn-hapus {
